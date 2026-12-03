@@ -1,4 +1,6 @@
 ## Bing Wallpaper
+2026-12-04 | [Indian banyan tree on arch ruin, Ranthambore National Park, India (© Vincent Grafhorst/Minden Pictures)](https://cn.bing.com/th?id=OHR.FicasBenghalensis_EN-US7128870149_UHD.jpg) 
+
 2026-12-01 | [The Quiraing, Trotternish, Isle of Skye, Scotland (© Matt Anderson Photography/Getty Images)](https://cn.bing.com/th?id=OHR.QuiraingSkye_EN-US6751305839_UHD.jpg) 
 
 2026-11-30 | [Sommarøy Bridge from above, Tromso, Norway (© Roberto Moiola/Sysaworld/Getty Images)](https://cn.bing.com/th?id=OHR.SommaroyBridge_EN-US6643887924_UHD.jpg) 
