@@ -17,12 +17,13 @@ public class HtmlFileUtils {
 
     public static String readIndexTemplateFile() throws IOException {
         byte[] bytes = Files.readAllBytes(BING_HTML_INDEX_TEMPLATE);
-        return new String(bytes);
+        return new String(bytes, StandardCharsets.UTF_8);
     }
 
     public static void writeIndexHtml(String html) throws IOException {
         Path path = BING_HTML_ROOT.resolve("index.html");
        write(path,html);
+       write(BING_HTML_ROOT.resolve("bing.html"), html);
     }
     private static void write(Path path,String html) throws IOException {
         if (!Files.exists(path)) {

@@ -2,6 +2,8 @@
 # -*- coding: utf-8 -*-
 
 import argparse
+import html as html_lib
+import json
 import os
 import re
 import sys
@@ -15,18 +17,6 @@ DOCS_DIR = os.path.join(ROOT, "docs")
 TEMPLATE = os.path.join(DOCS_DIR, "bing-template.html")
 
 MD_HEADER = "## Bing Wallpaper"
-
-SIDEBAR_MENU = ('<a href="{url}" onclick="w3_close()" class="w3-bar-item w3-button {color} w3-large">'
-                '{title}</a>')
-MONTH_TAG = ('<a class="w3-tag w3-button w3-hover-green {color} w3-margin-bottom" href="{url}">'
-             '{title}</a>')
-IMG_CARD = ('<div class="w3-third " style="position: relative;">\n'
-            '  <img class="smallImg" src="{small}"  style="width:95%;" '
-            'loading="lazy" decoding="async" />'
-            ' <img class="bigImg" src="{big}" style="width:95%" '
-            'loading="lazy" decoding="async" onload="imgloading(this)">\n'
-            ' <p>{date} <a href="{url}" target="_blank">Download 4k</a> </p>\n'
-            '</div>')
 
 THUMB_PARAMS = "pid=hp&w=384&h=216&rs=1&c=4"
 
@@ -148,34 +138,28 @@ def month_map(entries):
 
 
 def html_page(entries, mm, month=None):
+    """用 Apple 风格模板生成页面；每页只内嵌当前月份数据，其他月份走链接跳转。"""
     with open(TEMPLATE, encoding="utf-8") as f:
-        html = f.read()
+        page = f.read()
+
     head_item = entries[0] if month is None else mm[month][0]
-    head_small, head_big = src_pair(head_item[2], "pid=hp&w=100", "pid=hp&w=2000")
-    html = html.replace("${head_img_small}", head_small)
-    html = html.replace("${head_img_big}", head_big)
-    html = html.replace("${head_img_desc}", head_item[1])
-    html = html.replace("${head_title}", "Bing Wallpaper" if month is None else "Bing Wallpaper(%s)" % month)
-
-    sidebar = []
-    for m in mm:
-        color = "w3-green" if m == month else "w3-hover-green"
-        sidebar.append(SIDEBAR_MENU.format(url=m + ".html", color=color, title=m))
-    html = html.replace("${sidabar}", "".join(sidebar))
-
-    cards = entries[:30] if month is None else mm[month]
-    parts = []
-    for d, _, u in cards:
-        small, big = src_pair(u, "pid=hp&w=50", THUMB_PARAMS)
-        parts.append(IMG_CARD.format(url=u, date=d, small=small, big=big))
-    html = html.replace("${img_card_list}", "".join(parts))
-
-    tags = []
-    for m in mm:
-        color = "w3-green" if m == month else "w3-light-grey"
-        tags.append(MONTH_TAG.format(url=m + ".html", color=color, title=m) + " ")
-    html = html.replace("${month_history}", "".join(tags))
-    return html
+    current = head_item[0][:7]
+    payload = {
+        "months": list(mm.keys()),
+        "total": len(entries),
+        "currentMonth": current,
+        "items": {
+            current: [
+                {"date": d, "desc": desc, "url": u}
+                for d, desc, u in mm[current]
+            ]
+        },
+    }
+    page = page.replace("__DATA_JSON__", json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
+    title = "必应壁纸 | Bing Wallpaper" if month is None else "必应壁纸 %s | Bing Wallpaper" % month
+    page = page.replace("__PAGE_TITLE__", html_lib.escape(title))
+    page = page.replace("__PAGE_DESC__", html_lib.escape(head_item[1]))
+    return page
 
 
 def write_all(legacy_index=False):
@@ -195,8 +179,10 @@ def write_all(legacy_index=False):
         with open(os.path.join(DOCS_DIR, m + ".html"), "w", encoding="utf-8", newline="") as f:
             f.write(html_page(entries, mm, m))
 
-    with open(os.path.join(DOCS_DIR, "index.html"), "w", encoding="utf-8", newline="") as f:
-        f.write(html_page(entries, mm, None))
+    index_html = html_page(entries, mm, None)
+    for name in ("index.html", "bing.html"):
+        with open(os.path.join(DOCS_DIR, name), "w", encoding="utf-8", newline="") as f:
+            f.write(index_html)
     return len(entries), len(mm)
 
 
