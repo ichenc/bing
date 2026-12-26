@@ -1,6 +1,20 @@
 ## Bing Wallpaper
 2026-12-27 | [Peak District National Park, Derbyshire, England (© Pete Rowbottom/Getty Images)](https://cn.bing.com/th?id=OHR.DerbyshireSnow_EN-US7703222038_UHD.jpg) 
 
+2026-12-25 | [冬日里的驯鹿，拉普兰大区，芬兰 (© Oliver Borchert/Shutterstock)](https://cn.bing.com/th?id=OHR.LittleReindeer_ZH-CN2132257653_UHD.jpg) 
+
+2026-12-24 | [圣诞集市上的雪花球，萨尔茨堡，奥地利 (© George Pachantouris/Getty Images)](https://cn.bing.com/th?id=OHR.SantaStockings_ZH-CN9883648008_UHD.jpg) 
+
+2026-12-23 | [穹顶餐厅，爱丁堡，苏格兰 (© Chris Mitchell Photography/Getty Images)](https://cn.bing.com/th?id=OHR.EdinburghHoliday_ZH-CN6209444620_UHD.jpg) 
+
+2026-12-22 | [七孔桥，昆明湖，颐和园，北京，中国 (© bingdian/Getty Images)](https://cn.bing.com/th?id=OHR.KunmingSolstice_ZH-CN2654615633_UHD.jpg) 
+
+2026-12-21 | [梦莲湖，班夫国家公园，加拿大 (© sara_winter/Getty Images)](https://cn.bing.com/th?id=OHR.BNPsunrise_ZH-CN2905271043_UHD.jpg) 
+
+2026-12-20 | [哈姆诺伊上空的北极光，挪威 (© Piotr Krzeslak/Shutterstock)](https://cn.bing.com/th?id=OHR.Hamnoy_ZH-CN5658619076_UHD.jpg) 
+
+2026-12-19 | [两只正在爬树的大熊猫，四川省，中国 (© Juan Carlos Munoz/Minden)](https://cn.bing.com/th?id=OHR.Ailuropoda_ZH-CN5419382955_UHD.jpg) 
+
 2026-12-18 | [First Tadami River Bridge, Fukushima Prefecture, Japan (© iStock/Getty Images Plus)](https://cn.bing.com/th?id=OHR.TadamiLineTrain_EN-US7961115982_UHD.jpg) 
 
 2026-12-17 | [Spruce forest and mountains at sunrise, Pokljuka, Slovenia (© 24K-Production/Alamy)](https://cn.bing.com/th?id=OHR.Pokljuka_EN-US7749486814_UHD.jpg) 
