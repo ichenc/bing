@@ -56,7 +56,7 @@ public class WebSiteGenerator {
     /**
      * 渲染页面：只内嵌当前月份数据，其他月份在归档区通过链接跳转。
      */
-    private String render(List<Images> allImages, Map<String, List<Images>> monthMap, String month) {
+    private String render(List<Images> allImages, Map<String, List<Images>> monthMap, String month) throws IOException {
         String page = HtmlFileUtils.readIndexTemplateFile();
         List<Images> pageImages = month == null ? allImages : monthMap.get(month);
         Images head = pageImages.get(0);
