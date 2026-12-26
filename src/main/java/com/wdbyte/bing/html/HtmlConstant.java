@@ -17,6 +17,12 @@ public final class HtmlConstant {
     /** meta description。 */
     public static final String VAR_PAGE_DESC = "__PAGE_DESC__";
 
+    /** 首屏图默认地址（HTML 静态预加载）。 */
+    public static final String VAR_HERO_IMG = "__HERO_IMG__";
+
+    /** 首屏图响应式 srcset。 */
+    public static final String VAR_HERO_SRCSET = "__HERO_SRCSET__";
+
     private HtmlConstant() {
     }
 }

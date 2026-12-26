@@ -83,11 +83,35 @@ public class WebSiteGenerator {
             ? "必应壁纸 | Bing Wallpaper"
             : "必应壁纸 " + month + " | Bing Wallpaper";
 
+        String heroSrc;
+        String heroSrcset;
+        String url = head.getUrl();
+        if (url.startsWith("https://cdn.bimg.cc/") || url.startsWith("https://bing.ee123.net/")) {
+            heroSrc = url;
+            heroSrcset = "";
+        } else {
+            heroSrc = withParams(url, "pid=hp&w=1200");
+            StringBuilder set = new StringBuilder();
+            for (int w : new int[] {800, 1200, 2000}) {
+                if (set.length() > 0) {
+                    set.append(", ");
+                }
+                set.append(withParams(url, "pid=hp&w=" + w)).append(' ').append(w).append('w');
+            }
+            heroSrcset = set.toString();
+        }
+
         return page
             .replace(HtmlConstant.VAR_DATA_JSON,
                 JSON.toJSONString(payload, SerializerFeature.BrowserCompatible))
+            .replace(HtmlConstant.VAR_HERO_IMG, escapeHtml(heroSrc))
+            .replace(HtmlConstant.VAR_HERO_SRCSET, escapeHtml(heroSrcset))
             .replace(HtmlConstant.VAR_PAGE_TITLE, escapeHtml(title))
             .replace(HtmlConstant.VAR_PAGE_DESC, escapeHtml(head.getDesc()));
+    }
+
+    private static String withParams(String url, String params) {
+        return url + (url.contains("?") ? "&" : "?") + params;
     }
 
     private static String escapeHtml(String value) {

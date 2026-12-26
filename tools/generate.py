@@ -63,6 +63,18 @@ def src_pair(url, small_params, big_params):
     return with_params(url, small_params), with_params(url, big_params)
 
 
+def hero_urls(url):
+    """返回首屏图的 (默认 src, srcset)，按视口宽度选择合适尺寸，避免移动端下载 2K 大图。"""
+    if url.startswith(("https://cdn.bimg.cc/", "https://bing.ee123.net/")):
+        return url, ""
+    src = with_params(url, "pid=hp&w=1200")
+    srcset = ", ".join(
+        "%s %dw" % (with_params(url, "pid=hp&w=%d" % w), w)
+        for w in (800, 1200, 2000)
+    )
+    return src, srcset
+
+
 def _large_block(item):
     _, desc, url = item
     return "![](%s)Today: [%s](%s)" % (with_params(url, "w=1000"), desc, url)
@@ -155,7 +167,10 @@ def html_page(entries, mm, month=None):
             ]
         },
     }
+    hero_src, hero_srcset = hero_urls(head_item[2])
     page = page.replace("__DATA_JSON__", json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
+    page = page.replace("__HERO_IMG__", html_lib.escape(hero_src, quote=True))
+    page = page.replace("__HERO_SRCSET__", html_lib.escape(hero_srcset, quote=True))
     title = "必应壁纸 | Bing Wallpaper" if month is None else "必应壁纸 %s | Bing Wallpaper" % month
     page = page.replace("__PAGE_TITLE__", html_lib.escape(title))
     page = page.replace("__PAGE_DESC__", html_lib.escape(head_item[1]))

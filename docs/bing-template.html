@@ -4,7 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="__PAGE_DESC__">
-<link rel="icon" href="/img/fav.jpg">
+<link rel="icon" href="/img/bing.png" type="image/png">
+<link rel="preconnect" href="https://cn.bing.com" crossorigin>
+<link rel="dns-prefetch" href="https://cn.bing.com">
+<link rel="dns-prefetch" href="https://www.bing.com">
 <title>__PAGE_TITLE__</title>
 <style>
 :root{
@@ -276,13 +279,14 @@ footer .footer-top{height:1px;background:var(--separator);margin-bottom:24px}
 }
 </style>
 <script>
-var _hmt = _hmt || [];
-(function() {
+window.addEventListener('load', function(){
+  var _hmt = _hmt || [];
   var hm = document.createElement("script");
   hm.src = "https://hm.baidu.com/hm.js?b59b4b29843942e412b704c39cc7363a";
+  hm.async = true;
   var s = document.getElementsByTagName("script")[0];
   s.parentNode.insertBefore(hm, s);
-})();
+}, {once:true});
 </script>
 </head>
 <body>
@@ -304,7 +308,7 @@ var _hmt = _hmt || [];
 </div>
 
 <header class="hero" id="top">
-  <div class="hero__media"><img id="heroImg" alt="今日必应壁纸" fetchpriority="high"></div>
+  <div class="hero__media"><img id="heroImg" src="__HERO_IMG__" srcset="__HERO_SRCSET__" sizes="100vw" alt="今日必应壁纸" fetchpriority="high" decoding="async"></div>
   <div class="hero__scrim"></div>
   <div class="hero__inner">
     <p class="eyebrow" id="heroEyebrow">TODAY'S WALLPAPER</p>
@@ -356,10 +360,22 @@ var _hmt = _hmt || [];
 <script>
 const DATA = __DATA_JSON__;
 
+const STATIC_PREFIXES = ['https://cdn.bimg.cc/', 'https://bing.ee123.net/'];
+const FALLBACK_HOSTS = ['www.bing.com', 'th.bing.com'];
+
+function isStatic(url){
+  return STATIC_PREFIXES.some(p => url.startsWith(p));
+}
 function thumb(url, params){
-  const isStatic = url.startsWith('https://cdn.bimg.cc/') || url.startsWith('https://bing.ee123.net/');
-  if(isStatic) return url;
+  if(isStatic(url)) return url;
   return url + (url.includes('?') ? '&' : '?') + params;
+}
+function heroSrcset(url){
+  if(isStatic(url)) return '';
+  return [800,1200,2000].map(w => thumb(url,'pid=hp&w='+w) + ' ' + w + 'w').join(', ');
+}
+function switchHost(url, host){
+  return url.replace(/^https:\/\/[a-z0-9.-]+\/th\?/i, 'https://' + host + '/th?');
 }
 function shortTitle(desc){
   return desc.split(' (©')[0].split(' (')[0].trim();
@@ -378,16 +394,33 @@ let allExpanded = false;
 const heroImg = document.getElementById('heroImg');
 const grid = document.getElementById('grid');
 
-function setImage(img, src){
-  img.classList.remove('is-ready');
-  img.onload = () => img.classList.add('is-ready');
-  img.onerror = () => img.classList.add('is-ready');
+function applyImage(img, src, srcset){
+  img.onerror = () => {
+    const tries = Number(img.dataset.retry || 0);
+    if(tries < FALLBACK_HOSTS.length && !isStatic(src)){
+      const host = FALLBACK_HOSTS[tries];
+      img.dataset.retry = String(tries + 1);
+      const next = switchHost(src, host);
+      const nextSet = srcset ? srcset.split(',').map(s => switchHost(s.trim(), host)).join(', ') : '';
+      applyImage(img, next, nextSet);
+      return;
+    }
+    img.classList.add('is-ready');
+  };
+  img.onload = () => { img.dataset.retry = '0'; img.classList.add('is-ready'); };
+  if(srcset){ img.srcset = srcset; img.sizes = '100vw'; }
+  else { img.removeAttribute('srcset'); img.removeAttribute('sizes'); }
   img.src = src;
-  if(img.complete) img.classList.add('is-ready');
+  if(img.complete && img.naturalWidth) img.classList.add('is-ready');
+}
+function setImage(img, src, srcset){
+  img.classList.remove('is-ready');
+  img.dataset.retry = '0';
+  applyImage(img, src, srcset);
 }
 
 function renderHero(item, monthItems){
-  setImage(heroImg, thumb(item.url,'pid=hp&w=2000'));
+  setImage(heroImg, thumb(item.url,'pid=hp&w=1200'), heroSrcset(item.url));
   heroImg.alt = shortTitle(item.desc);
   document.getElementById('heroEyebrow').textContent = (monthItems[0] === item ? "TODAY'S WALLPAPER" : fmtMonth(currentMonth)) + ' · ' + item.date;
   document.getElementById('heroTitle').textContent = shortTitle(item.desc);
