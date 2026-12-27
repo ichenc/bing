@@ -1,4 +1,6 @@
 ## Bing Wallpaper
+2026-12-28 | [Aurora borealis over Ilulissat, Greenland (© nevereverro/Getty Images)](https://cn.bing.com/th?id=OHR.GreenlandAurora_EN-US2568210084_UHD.jpg) 
+
 2026-12-27 | [Peak District National Park, Derbyshire, England (© Pete Rowbottom/Getty Images)](https://cn.bing.com/th?id=OHR.DerbyshireSnow_EN-US7703222038_UHD.jpg) 
 
 2026-12-25 | [冬日里的驯鹿，拉普兰大区，芬兰 (© Oliver Borchert/Shutterstock)](https://cn.bing.com/th?id=OHR.LittleReindeer_ZH-CN2132257653_UHD.jpg) 
